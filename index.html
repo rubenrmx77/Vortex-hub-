@@ -766,9 +766,9 @@
   <script>
     // WhatsApp oficial de PLAYSTREAM MX.
     const PLAYSTREAM_WHATSAPP = '525654252314';
-    // Pega aquí después la URL de Google Sheets (Apps Script) o Supabase.
-    // Mientras esté vacía, el registro solo se guarda en este navegador (localStorage).
-    const REGISTRO_ENDPOINT = '';
+    // Base de datos Supabase de PLAYSTREAM (solo inserción pública; lectura privada).
+    const SUPABASE_URL = 'https://hzyavdtxugtfvpiezght.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_DDJZLH6ffjNuKDLQ9RjTQw_ZZYkIwFg';
     const REGISTRO_KEY = 'playstream_registro_v1';
 
     const overlay = document.getElementById('registroOverlay');
@@ -810,14 +810,39 @@
       document.body.classList.remove('catalogo-bloqueado');
     }
 
-    async function enviarRegistroRemoto(registro) {
-      if (!REGISTRO_ENDPOINT) return { remoto: false, motivo: 'sin-endpoint' };
-      const respuesta = await fetch(REGISTRO_ENDPOINT, {
+    function precioNumerico(precio) {
+      const numero = Number(String(precio || '').replace(/[^0-9.]/g, ''));
+      return Number.isFinite(numero) ? numero : 0;
+    }
+
+    async function enviarRegistroRemoto(registro, plataforma = 'Registro', precio = 0) {
+      // Evita duplicados por doble toque/reenvío: misma persona + plataforma en 1 hora.
+      const claveEnvio = [registro.whatsapp.replace(/\D/g, ''), registro.correo, plataforma].join('|');
+      let enviados = {};
+      try { enviados = JSON.parse(localStorage.getItem('playstream_envios_v1') || '{}'); } catch (e) {}
+      if (enviados[claveEnvio] && Date.now() - enviados[claveEnvio] < 60 * 60 * 1000) {
+        return { remoto: true, duplicadoEvitado: true };
+      }
+      const respuesta = await fetch(SUPABASE_URL + '/rest/v1/registros', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(registro)
+        keepalive: true,
+        headers: {
+          'apikey': SUPABASE_PUBLISHABLE_KEY,
+          'Authorization': 'Bearer ' + SUPABASE_PUBLISHABLE_KEY,
+          'Content-Type': 'application/json',
+          'Prefer': 'return=minimal'
+        },
+        body: JSON.stringify({
+          nombre: registro.nombre,
+          whatsapp: registro.whatsapp,
+          correo: registro.correo,
+          plataforma,
+          precio: precioNumerico(precio)
+        })
       });
-      if (!respuesta.ok) throw new Error('El servidor respondió ' + respuesta.status);
+      if (!respuesta.ok) throw new Error('Supabase respondió ' + respuesta.status);
+      enviados[claveEnvio] = Date.now();
+      try { localStorage.setItem('playstream_envios_v1', JSON.stringify(enviados)); } catch (e) {}
       return { remoto: true };
     }
 
@@ -901,6 +926,7 @@
         'WhatsApp: ' + registro.whatsapp,
         'Correo: ' + registro.correo
       ].join('\n');
+      enviarRegistroRemoto(registro, producto, precio).catch((e) => console.warn('No se guardó el interés en Supabase.', e));
       window.open('https://wa.me/' + PLAYSTREAM_WHATSAPP + '?text=' + encodeURIComponent(mensaje), '_blank', 'noopener');
     }
 
