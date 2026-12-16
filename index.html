@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Vortex Hub Pro · Tienda Digital Élite</title>
+  <title>PLAYSTREAM · Tienda Digital Élite</title>
 
   <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -487,6 +487,27 @@
       .float-telegram { bottom: 25px; }
       .float-btn i { font-size: 2.4rem; }
     }
+
+    /* ==================== REGISTRO PLAYSTREAM ==================== */
+    body.catalogo-bloqueado .container,
+    body.catalogo-bloqueado nav,
+    body.catalogo-bloqueado .float-btn { pointer-events:none; }
+    body.catalogo-bloqueado .container { filter:blur(5px); user-select:none; }
+    .registro-overlay { position:fixed; inset:0; z-index:3000; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(2,6,16,.88); backdrop-filter:blur(8px); }
+    .registro-overlay.visible { display:flex; }
+    .registro-modal { width:min(460px,100%); background:var(--fondo-card); border:1px solid rgba(0,234,255,.25); border-radius:28px; padding:32px 28px; box-shadow:0 24px 80px rgba(0,0,0,.7); }
+    .registro-modal h2 { font-size:1.8rem; margin-bottom:8px; }
+    .registro-modal h2 span { color:var(--cielo); }
+    .registro-modal p { color:var(--texto-secundario); line-height:1.5; margin-bottom:22px; }
+    .registro-modal label { display:block; font-weight:700; font-size:.9rem; margin:16px 0 7px; }
+    .registro-modal input { width:100%; padding:14px 16px; border-radius:14px; border:1px solid rgba(255,255,255,.14); background:#0a1428; color:var(--texto-primario); font:inherit; outline:none; }
+    .registro-modal input:focus { border-color:var(--cielo); box-shadow:0 0 0 3px rgba(0,234,255,.15); }
+    .registro-error { display:none; color:#fda4af; background:rgba(244,63,94,.12); border:1px solid rgba(244,63,94,.35); padding:11px 14px; border-radius:12px; margin-top:16px; line-height:1.4; }
+    .registro-error.visible { display:block; }
+    .registro-btn { width:100%; margin-top:22px; border:0; border-radius:60px; padding:16px 22px; background:linear-gradient(135deg,var(--cielo),var(--azul),var(--morado)); color:#07111f; font:inherit; font-weight:900; cursor:pointer; }
+    .registro-btn:disabled { opacity:.65; cursor:wait; }
+    .registro-nota { font-size:.8rem; margin:14px 0 0 !important; text-align:center; }
+    .mis-datos-btn { background:rgba(0,234,255,.1); color:var(--cielo); border:1px solid rgba(0,234,255,.3); border-radius:60px; padding:8px 16px; font:inherit; font-size:.82rem; font-weight:800; cursor:pointer; margin-left:14px; }
   </style>
 </head>
 <body>
@@ -495,7 +516,7 @@
   <header>
     <div class="logo">
       <i class="fas fa-circle-nodes"></i>
-      <span class="logo-text">VORTEX HUB PRO</span>
+      <span class="logo-text">PLAYSTREAM</span>
     </div>
     <div class="slogan">La tienda digital <span>premium</span> más completa</div>
     <div style="color:var(--texto-terciario);font-size:0.85rem;margin-top:12px;">
@@ -514,6 +535,7 @@
     <a href="#herramientas"><i class="fas fa-tools"></i> Herramientas</a>
     <a href="#gaming"><i class="fas fa-gamepad"></i> Gaming</a>
     <a href="#paneles"><i class="fas fa-server"></i> Paneles</a>
+    <button type="button" class="mis-datos-btn" id="btnMisDatos">Mis datos</button>
   </nav>
 
   <!-- CONTAINER -->
@@ -558,48 +580,50 @@
     <p style="text-align:center;color:var(--texto-secundario);font-size:1rem;margin-top:-20px;margin-bottom:32px;">Plataformas premium · Calidad garantizada</p>
 
     <div class="grid">
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20MAGIS%20TV%20PRO%20Pantalla%20-%20%2465" class="card"><i class="fas fa-satellite-dish icono"></i><h3>MAGIS TV PRO<br>Pantalla</h3><div class="precio">$65</div><span class="tag-popular">🔥 Popular</span></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20MAGIS%20TV%20PRO%20Completa%20-%20%2485" class="card"><i class="fas fa-satellite icono"></i><h3>MAGIS TV PRO<br>Completa</h3><div class="precio">$85</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20VIX%20Completa%20%2F%20Pantalla%20-%20%2445" class="card"><i class="fas fa-film icono"></i><h3>VIX<br>Completa / Pantalla</h3><div class="precio">$45</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Apple%20TV%20%2B%20MLS%20Pantalla%20-%20%2450" class="card"><i class="fab fa-apple icono"></i><h3>Apple TV + MLS<br>Pantalla</h3><div class="precio">$50</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Apple%20TV%20sin%20MLS%20Pantalla%20-%20%2448" class="card"><i class="fab fa-apple icono"></i><h3>Apple TV sin MLS<br>Pantalla</h3><div class="precio">$48</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Apple%20TV%20Completa%205%20dispositivos%20-%20%2475" class="card"><i class="fab fa-apple icono"></i><h3>Apple TV Completa<br>5 dispositivos</h3><div class="precio">$75</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Netflix%20Pantalla%2015%20d%C3%ADas%20-%20%2454" class="card"><i class="fab fa-netflix icono"></i><h3>Netflix Pantalla<br>15 días (Todos países)</h3><div class="precio">$54</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Netflix%20Pantalla%20Colombia%20-%20%2470" class="card"><i class="fab fa-netflix icono"></i><h3>Netflix Pantalla<br>Colombia</h3><div class="precio">$70</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Netflix%20Internacional%20Cuenta%20completa%20-%20%24290" class="card"><i class="fab fa-netflix icono"></i><h3>Netflix Internacional<br>Cuenta completa</h3><div class="precio">$290</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Netflix%20Completa%20Est%C3%A1ndar%20-%20%24150" class="card"><i class="fab fa-netflix icono"></i><h3>Netflix Completa<br>Estándar</h3><div class="precio">$150</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Netflix%20Perfil%20Extra%20-%20%24120" class="card"><i class="fab fa-netflix icono"></i><h3>Netflix Perfil Extra<br>No Colombia / Perú</h3><div class="precio">$120</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Netflix%20Original%20Completa%20Renovable%20-%20%24280" class="card"><i class="fab fa-netflix icono"></i><h3>Netflix Original<br>Completa Renovable</h3><div class="precio">$280</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Disney%2B%20Pantalla%20Est%C3%A1ndar%20-%20%2440" class="card"><i class="fab fa-disney icono"></i><h3>Disney+ Pantalla<br>Estándar</h3><div class="precio">$30</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Disney%20Premium%203%20ESPN%20Pantalla%20-%20%2450" class="card"><i class="fab fa-disney icono"></i><h3>Disney Premium<br>3 ESPN · Pantalla</h3><div class="precio">$40</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Disney%20Premium%207%20ESPN%20Pantalla%20-%20%2455" class="card"><i class="fab fa-disney icono"></i><h3>Disney Premium<br>7 ESPN · Pantalla</h3><div class="precio">$55</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Disney%20Premium%203%20ESPN%20Completa%20-%20%2495" class="card"><i class="fab fa-disney icono"></i><h3>Disney Premium<br>3 ESPN · Completa</h3><div class="precio">$70</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Disney%20Premium%207%20ESPN%20Completa%20-%20%24190" class="card"><i class="fab fa-disney icono"></i><h3>Disney Premium<br>7 ESPN · Completa</h3><div class="precio">$250</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Disney%20Est%C3%A1ndar%20Completa%20-%20%2470" class="card"><i class="fab fa-disney icono"></i><h3>Disney Estándar<br>Completa</h3><div class="precio">$70</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Prime%20Video%20Pantalla%20-%20%2435" class="card"><i class="fab fa-amazon icono"></i><h3>Prime Video<br>Pantalla</h3><div class="precio">$35</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Prime%20Video%20Completa%20-%20%2470" class="card"><i class="fab fa-amazon icono"></i><h3>Prime Video<br>Completa</h3><div class="precio">$70</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20MAX%20Pantalla%20Est%C3%A1ndar%20-%20%2438" class="card"><i class="fas fa-film icono"></i><h3>MAX<br>Pantalla Estándar</h3><div class="precio">$38</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20MAX%20Est%C3%A1ndar%20Cuenta%20completa%20-%20%2465" class="card"><i class="fas fa-film icono"></i><h3>MAX Estándar<br>Cuenta completa</h3><div class="precio">$65</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20MAX%20Platino%20Cuenta%20completa%20-%20%24100" class="card"><i class="fas fa-film icono"></i><h3>MAX Platino<br>Cuenta completa</h3><div class="precio">$100</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Paramount%2B%20Completa%20-%20%2495" class="card"><i class="fas fa-film icono"></i><h3>Paramount+<br>Completa</h3><div class="precio">$95</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Paramount%2B%20Pantalla%20-%20%2450" class="card"><i class="fas fa-film icono"></i><h3>Paramount+<br>Pantalla</h3><div class="precio">$50</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Universal%2B%20Completa%205%20pantallas%20-%20%2480" class="card"><i class="fas fa-globe icono"></i><h3>Universal+<br>Completa 5 pantallas</h3><div class="precio">$80</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Universal%2B%20Pantalla%20-%20%2440" class="card"><i class="fas fa-globe icono"></i><h3>Universal+<br>Pantalla</h3><div class="precio">$40</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Plex%20Cuenta%20completa%20-%20%2460" class="card"><i class="fas fa-server icono"></i><h3>Plex<br>Cuenta completa</h3><div class="precio">$60</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Plex%20Pantalla%20-%20%2438" class="card"><i class="fas fa-server icono"></i><h3>Plex<br>Pantalla</h3><div class="precio">$38</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Emby%20Pantalla%20Premium%20%2B%20TV%20-%20%2460" class="card"><i class="fas fa-server icono"></i><h3>Emby Pantalla<br>Premium + TV</h3><div class="precio">$60</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Emby%20Cuenta%202%20pantallas%20Premium%20-%20%2485" class="card"><i class="fas fa-server icono"></i><h3>Emby Cuenta<br>2 pantallas Premium</h3><div class="precio">$85</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Tele%20Latino%20Pantalla%20-%20%2465" class="card"><i class="fas fa-tv icono"></i><h3>Tele Latino<br>Pantalla</h3><div class="precio">$65</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Tele%20Latino%20Completa%20x30%20d%C3%ADas%20-%20%2490" class="card"><i class="fas fa-tv icono"></i><h3>Tele Latino<br>Completa x30 días</h3><div class="precio">$90</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20IPTV%20Completa%20x30%20d%C3%ADas%20-%20%2450" class="card"><i class="fas fa-satellite-dish icono"></i><h3>IPTV Completa<br>x30 días</h3><div class="precio">$50</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20IPTV%20Pantalla%20Server%20Privado%20-%20%2445" class="card"><i class="fas fa-satellite-dish icono"></i><h3>IPTV Pantalla<br>Server Privado</h3><div class="precio">$45</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Crunchyroll%20Completa%20-%20%2480" class="card"><i class="fas fa-film icono"></i><h3>Crunchyroll<br>Completa</h3><div class="precio">$80</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Rakuten%20Viki%20Pantalla%20-%20%2440" class="card"><i class="fas fa-film icono"></i><h3>Rakuten Viki<br>Pantalla</h3><div class="precio">$40</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20DGO%20Original%20Plan%20Oro%20-%20%2485" class="card"><i class="fas fa-tv icono"></i><h3>DGO Original<br>Plan Oro</h3><div class="precio">$85</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20FOX%20One%201%20Dispositivo%20-%20%2455" class="card"><i class="fas fa-tv icono"></i><h3>FOX One<br>1 Dispositivo</h3><div class="precio">$55</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20NBA%20League%20Pass%201%20Dispositivo%20-%20%2480" class="card"><i class="fas fa-basketball icono"></i><h3>NBA League Pass<br>1 Dispositivo</h3><div class="precio">$80</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Flujo%20TV%20Pantalla%20-%20%2465" class="card"><i class="fas fa-water icono"></i><h3>Flujo TV<br>Pantalla</h3><div class="precio">$65</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Flujo%20TV%20Completa%20-%20%2495" class="card"><i class="fas fa-water icono"></i><h3>Flujo TV<br>Completa</h3><div class="precio">$95</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-satellite-dish icono"></i><h3>MAGIS TV PRO<br>Pantalla</h3><div class="precio">$65</div><span class="tag-popular">🔥 Popular</span></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-satellite icono"></i><h3>MAGIS TV PRO<br>Completa</h3><div class="precio">$85</div></a>
+      <a href="https://wa.me/525654252314" class="card" data-producto="ViX · 1 pantalla · 30 días" data-precio="$50"><i class="fas fa-film icono"></i><h3>ViX<br>1 pantalla · 30 días</h3><div class="precio">$50</div></a>
+      <a href="https://wa.me/525654252314" class="card" data-producto="Apple TV+ · 1 pantalla · 30 días" data-precio="$50"><i class="fab fa-apple icono"></i><h3>Apple TV+<br>1 pantalla · 30 días</h3><div class="precio">$50</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-apple icono"></i><h3>Apple TV sin MLS<br>Pantalla</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-apple icono"></i><h3>Apple TV Completa<br>5 dispositivos</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card" data-producto="Netflix · 1 pantalla · 15 días" data-precio="$50"><i class="fab fa-netflix icono"></i><h3>Netflix<br>1 pantalla · 15 días</h3><div class="precio">$50</div></a>
+      <a href="https://wa.me/525654252314" class="card" data-producto="Netflix · 1 pantalla · 30 días" data-precio="$80"><i class="fab fa-netflix icono"></i><h3>Netflix<br>1 pantalla · 30 días</h3><div class="precio">$80</div><span class="tag-popular">🔥 Popular</span></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-netflix icono"></i><h3>Netflix Internacional<br>Cuenta completa</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-netflix icono"></i><h3>Netflix Completa<br>Estándar</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-netflix icono"></i><h3>Netflix Perfil Extra<br>No Colombia / Perú</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-netflix icono"></i><h3>Netflix Original<br>Completa Renovable</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card" data-producto="Disney+ · 1 pantalla · 30 días" data-precio="$50"><i class="fab fa-disney icono"></i><h3>Disney+<br>1 pantalla · 30 días</h3><div class="precio">$50</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-disney icono"></i><h3>Disney Premium<br>3 ESPN · Pantalla</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-disney icono"></i><h3>Disney Premium<br>7 ESPN · Pantalla</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-disney icono"></i><h3>Disney Premium<br>3 ESPN · Completa</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-disney icono"></i><h3>Disney Premium<br>7 ESPN · Completa</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-disney icono"></i><h3>Disney Estándar<br>Completa</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card" data-producto="Prime Video · 1 pantalla · 30 días" data-precio="$50"><i class="fab fa-amazon icono"></i><h3>Prime Video<br>1 pantalla · 30 días</h3><div class="precio">$50</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-amazon icono"></i><h3>Prime Video<br>Completa</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card" data-producto="Max · 1 pantalla · 30 días" data-precio="$50"><i class="fas fa-film icono"></i><h3>Max<br>1 pantalla · 30 días</h3><div class="precio">$50</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-film icono"></i><h3>MAX Estándar<br>Cuenta completa</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-film icono"></i><h3>MAX Platino<br>Cuenta completa</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-film icono"></i><h3>Paramount+<br>Completa</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card" data-producto="Paramount+ · 1 pantalla · 30 días" data-precio="$50"><i class="fas fa-film icono"></i><h3>Paramount+<br>1 pantalla · 30 días</h3><div class="precio">$50</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-globe icono"></i><h3>Universal+<br>Completa 5 pantallas</h3><div class="precio">$80</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-globe icono"></i><h3>Universal+<br>Pantalla</h3><div class="precio">$40</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-server icono"></i><h3>Plex<br>Cuenta completa</h3><div class="precio">$60</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-server icono"></i><h3>Plex<br>Pantalla</h3><div class="precio">$38</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-server icono"></i><h3>Emby Pantalla<br>Premium + TV</h3><div class="precio">$60</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-server icono"></i><h3>Emby Cuenta<br>2 pantallas Premium</h3><div class="precio">$85</div></a>
+      <a href="https://wa.me/525654252314" class="card" data-producto="TV Latino · Android · 30 días" data-precio="$70"><i class="fas fa-tv icono"></i><h3>TV Latino<br>Android · 30 días</h3><div class="precio">$70</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-tv icono"></i><h3>Tele Latino<br>Completa x30 días</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-satellite-dish icono"></i><h3>IPTV Completa<br>x30 días</h3><div class="precio">$50</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-satellite-dish icono"></i><h3>IPTV Pantalla<br>Server Privado</h3><div class="precio">$45</div></a>
+      <a href="https://wa.me/525654252314" class="card" data-producto="Crunchyroll · 1 pantalla · 30 días" data-precio="$50"><i class="fas fa-film icono"></i><h3>Crunchyroll<br>1 pantalla · 30 días</h3><div class="precio">$50</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-film icono"></i><h3>Rakuten Viki<br>Pantalla</h3><div class="precio">$40</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-tv icono"></i><h3>DGO Original<br>Plan Oro</h3><div class="precio">$85</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-tv icono"></i><h3>FOX One<br>1 Dispositivo</h3><div class="precio">$55</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-basketball icono"></i><h3>NBA League Pass<br>1 Dispositivo</h3><div class="precio">$80</div></a>
+      <a href="https://wa.me/525654252314" class="card" data-producto="Flujo TV · Android · 30 días" data-precio="$70"><i class="fas fa-water icono"></i><h3>Flujo TV<br>Android · 30 días</h3><div class="precio">$70</div></a>
+      <a href="https://wa.me/525654252314" class="card" data-producto="Oleada TV · Android · 30 días" data-precio="$70"><i class="fas fa-tv icono"></i><h3>Oleada TV<br>Android · 30 días</h3><div class="precio">$70</div></a>
+      <a href="https://wa.me/525654252314" class="card" data-producto="Combo ViX + Max + Paramount+ · 30 días" data-precio="$129"><i class="fas fa-layer-group icono"></i><h3>Combo ViX + Max + Paramount+<br>30 días</h3><div class="precio">$129</div><span class="tag-popular">🔥 Combo</span></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-water icono"></i><h3>Flujo TV<br>Completa</h3><div class="precio">Consultar</div></a>
     </div>
 
     <!-- ========================================================== -->
@@ -611,11 +635,11 @@
     <p style="text-align:center;color:var(--texto-secundario);font-size:1rem;margin-top:-20px;margin-bottom:32px;">Planes premium · Sin interrupciones</p>
 
     <div class="grid">
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Spotify%2030%20d%C3%ADas%20-%20%2455" class="card"><i class="fab fa-spotify icono"></i><h3>Spotify<br>30 días</h3><div class="precio">$55</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Spotify%202%20meses%20-%20%2495" class="card"><i class="fab fa-spotify icono"></i><h3>Spotify<br>2 meses</h3><div class="precio">$95</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Spotify%203%20meses%20-%20%24120" class="card"><i class="fab fa-spotify icono"></i><h3>Spotify<br>3 meses</h3><div class="precio">$120</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Spotify%206%20meses%20-%20%24230" class="card"><i class="fab fa-spotify icono"></i><h3>Spotify<br>6 meses</h3><div class="precio">$230</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Spotify%2012%20meses%20-%20%24410" class="card"><i class="fab fa-spotify icono"></i><h3>Spotify<br>12 meses</h3><div class="precio">$410</div></a>
+      <a href="https://wa.me/525654252314" class="card" data-producto="Spotify · 30 días" data-precio="$50"><i class="fab fa-spotify icono"></i><h3>Spotify<br>30 días</h3><div class="precio">$50</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-spotify icono"></i><h3>Spotify<br>2 meses</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-spotify icono"></i><h3>Spotify<br>3 meses</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-spotify icono"></i><h3>Spotify<br>6 meses</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-spotify icono"></i><h3>Spotify<br>12 meses</h3><div class="precio">Consultar</div></a>
     </div>
 
     <!-- ========================================================== -->
@@ -627,9 +651,9 @@
     <p style="text-align:center;color:var(--texto-secundario);font-size:1rem;margin-top:-20px;margin-bottom:32px;">Crece tu audiencia · Seguidores reales</p>
 
     <div class="grid">
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Seguidores%20IG%20500%20-%20%2485" class="card"><i class="fab fa-instagram icono"></i><h3>Seguidores IG<br>500</h3><div class="precio">$85</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Seguidores%20FB%20500%20-%20%2485" class="card"><i class="fab fa-facebook icono"></i><h3>Seguidores FB<br>500</h3><div class="precio">$85</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Seguidores%20TikTok%20500%20-%20%24100" class="card"><i class="fab fa-tiktok icono"></i><h3>Seguidores TikTok<br>500</h3><div class="precio">$100</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-instagram icono"></i><h3>Seguidores IG<br>500</h3><div class="precio">$85</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-facebook icono"></i><h3>Seguidores FB<br>500</h3><div class="precio">$85</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-tiktok icono"></i><h3>Seguidores TikTok<br>500</h3><div class="precio">$100</div></a>
     </div>
 
     <!-- ========================================================== -->
@@ -641,14 +665,14 @@
     <p style="text-align:center;color:var(--texto-secundario);font-size:1rem;margin-top:-20px;margin-bottom:32px;">Potencia tu trabajo · IA y productividad</p>
 
     <div class="grid">
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Canva%20Educaci%C3%B3n%2030%20d%C3%ADas%20-%20%2435" class="card"><i class="fas fa-paint-brush icono"></i><h3>Canva Educación<br>30 días</h3><div class="precio">$35</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Canva%20Educaci%C3%B3n%20Correo%20cliente%20-%20%2438" class="card"><i class="fas fa-paint-brush icono"></i><h3>Canva Educación<br>Correo cliente</h3><div class="precio">$38</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Office%20365%20Completa%20Anual%20-%20%24280" class="card"><i class="fab fa-microsoft icono"></i><h3>Office 365<br>Completa Anual</h3><div class="precio">$280</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20CapCut%20Completa%20-%20%24210" class="card"><i class="fas fa-video icono"></i><h3>CapCut<br>Completa</h3><div class="precio">$210</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20CapCut%201%20Dispositivo%20-%20%2490" class="card"><i class="fas fa-video icono"></i><h3>CapCut<br>1 Dispositivo</h3><div class="precio">$90</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Duolingo%20Pro%20-%20%2435" class="card"><i class="fas fa-language icono"></i><h3>Duolingo Pro</h3><div class="precio">$35</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Gemini%203%20Pro%20IA%20%2B5TB%20-%20%2470" class="card"><i class="fas fa-robot icono"></i><h3>Gemini 3 Pro IA<br>+5TB</h3><div class="precio">$70</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20VPN%20Express%201%20Mes%20-%20%2465" class="card"><i class="fas fa-shield-alt icono"></i><h3>VPN Express<br>1 Mes</h3><div class="precio">$65</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-paint-brush icono"></i><h3>Canva Educación<br>30 días</h3><div class="precio">$35</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-paint-brush icono"></i><h3>Canva Educación<br>Correo cliente</h3><div class="precio">$38</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-microsoft icono"></i><h3>Office 365<br>Completa Anual</h3><div class="precio">$280</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-video icono"></i><h3>CapCut<br>Completa</h3><div class="precio">$210</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-video icono"></i><h3>CapCut<br>1 Dispositivo</h3><div class="precio">$90</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-language icono"></i><h3>Duolingo Pro</h3><div class="precio">$35</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-robot icono"></i><h3>Gemini 3 Pro IA<br>+5TB</h3><div class="precio">$70</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-shield-alt icono"></i><h3>VPN Express<br>1 Mes</h3><div class="precio">$65</div></a>
     </div>
 
     <!-- ========================================================== -->
@@ -660,10 +684,10 @@
     <p style="text-align:center;color:var(--texto-secundario);font-size:1rem;margin-top:-20px;margin-bottom:32px;">Diversión y entretenimiento premium</p>
 
     <div class="grid">
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Diamantes%20Free%20Fire%20100%20%2B%2010%20-%20%2450" class="card"><i class="fas fa-fire icono"></i><h3>Diamantes Free Fire<br>100 + 10</h3><div class="precio">$50</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Win%20Play%201%20Dispositivo%20-%20%24100" class="card"><i class="fas fa-gamepad icono"></i><h3>Win Play<br>1 Dispositivo</h3><div class="precio">$100</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20YouTube%20Premium%201%20Mes%20-%20%2480" class="card"><i class="fab fa-youtube icono"></i><h3>YouTube Premium<br>1 Mes</h3><div class="precio">$80</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20YouTube%20Premium%203%20Meses%20-%20%24130" class="card"><i class="fab fa-youtube icono"></i><h3>YouTube Premium<br>3 Meses</h3><div class="precio">$130</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-fire icono"></i><h3>Diamantes Free Fire<br>100 + 10</h3><div class="precio">$50</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-gamepad icono"></i><h3>Win Play<br>1 Dispositivo</h3><div class="precio">$100</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fab fa-youtube icono"></i><h3>YouTube Premium<br>1 Mes</h3><div class="precio">Consultar</div></a>
+      <a href="https://wa.me/525654252314" class="card" data-producto="YouTube Premium · 3 meses" data-precio="$350"><i class="fab fa-youtube icono"></i><h3>YouTube Premium<br>3 meses</h3><div class="precio">$350</div></a>
     </div>
 
     <!-- ========================================================== -->
@@ -675,15 +699,15 @@
     <p style="text-align:center;color:var(--texto-secundario);font-size:1rem;margin-top:-20px;margin-bottom:32px;">Gestiona tus propios servicios · Máximo control</p>
 
     <div class="grid">
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Panel%20IPTV%20Smarters%20Pro%20-%20%24370" class="card"><i class="fas fa-database icono"></i><h3>Panel IPTV Smarters Pro</h3><div class="precio">$370</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Panel%20Magis%20TV%20Pro%2030%20Cr%C3%A9ditos%20-%20%241%2C500" class="card"><i class="fas fa-satellite-dish icono"></i><h3>Panel Magis TV Pro<br>30 Créditos</h3><div class="precio">$1,500</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Panel%20Flujo%20TV%2030%20Cr%C3%A9ditos%20-%20%242%2C500" class="card"><i class="fas fa-water icono"></i><h3>Panel Flujo TV<br>30 Créditos</h3><div class="precio">$2,500</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Panel%20Tele%20Latino%2020%20Cr%C3%A9ditos%20-%20%241%2C700" class="card"><i class="fas fa-tv icono"></i><h3>Panel Tele Latino<br>20 Créditos</h3><div class="precio">$1,700</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Metegol%20con%20Win%2B%20-%20%2465" class="card"><i class="fas fa-futbol icono"></i><h3>Metegol con Win+</h3><div class="precio">$65</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20Canal%20Apuestas%20Deportivas%20-%20%241%2C400" class="card"><i class="fas fa-trophy icono"></i><h3>Canal Apuestas Deportivas</h3><div class="precio">$1,400</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20DGO%20Original%20Plan%20Oro%20-%20%2485" class="card"><i class="fas fa-tv icono"></i><h3>DGO Original<br>Plan Oro</h3><div class="precio">$85</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20FOX%20One%201%20Dispositivo%20-%20%2455" class="card"><i class="fas fa-tv icono"></i><h3>FOX One<br>1 Dispositivo</h3><div class="precio">$55</div></a>
-      <a href="https://wa.me/529841157507?text=Hola%2C%20quiero%20comprar%20NBA%20League%20Pass%201%20Dispositivo%20-%20%2480" class="card"><i class="fas fa-basketball icono"></i><h3>NBA League Pass<br>1 Dispositivo</h3><div class="precio">$80</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-database icono"></i><h3>Panel IPTV Smarters Pro</h3><div class="precio">$370</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-satellite-dish icono"></i><h3>Panel Magis TV Pro<br>30 Créditos</h3><div class="precio">$1,500</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-water icono"></i><h3>Panel Flujo TV<br>30 Créditos</h3><div class="precio">$2,500</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-tv icono"></i><h3>Panel Tele Latino<br>20 Créditos</h3><div class="precio">$1,700</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-futbol icono"></i><h3>Metegol con Win+</h3><div class="precio">$65</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-trophy icono"></i><h3>Canal Apuestas Deportivas</h3><div class="precio">$1,400</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-tv icono"></i><h3>DGO Original<br>Plan Oro</h3><div class="precio">$85</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-tv icono"></i><h3>FOX One<br>1 Dispositivo</h3><div class="precio">$55</div></a>
+      <a href="https://wa.me/525654252314" class="card"><i class="fas fa-basketball icono"></i><h3>NBA League Pass<br>1 Dispositivo</h3><div class="precio">$80</div></a>
     </div>
 
     <!-- ========================================================== -->
@@ -724,13 +748,36 @@
 
   </div>
 
+
+  <!-- REGISTRO OBLIGATORIO PLAYSTREAM -->
+  <div class="registro-overlay" id="registroOverlay" role="dialog" aria-modal="true" aria-labelledby="registroTitulo">
+    <div class="registro-modal">
+      <h2 id="registroTitulo">Regístrate en <span>PLAYSTREAM</span></h2>
+      <p>Antes de comprar, déjanos tus datos para atenderte por WhatsApp y llevar tu registro de cliente.</p>
+      <form id="registroForm" novalidate>
+        <label for="registroNombre">Nombre y apellidos</label>
+        <input id="registroNombre" name="nombre" type="text" autocomplete="name" placeholder="Ej. Pedro Pérez" required>
+        <label for="registroWhatsapp">Número de WhatsApp</label>
+        <input id="registroWhatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ej. 55 1234 5678" required>
+        <label for="registroCorreo">Correo electrónico</label>
+        <input id="registroCorreo" name="correo" type="email" autocomplete="email" placeholder="Ej. pedro@correo.com" required>
+        <div class="registro-error" id="registroError" role="alert"></div>
+        <button class="registro-btn" id="registroBtn" type="submit">Registrarme y ver el catálogo</button>
+        <button class="registro-btn" id="registroCancelar" type="button" style="background:transparent;color:var(--texto-secundario);border:1px solid rgba(255,255,255,.18);margin-top:12px;">Cancelar</button>
+        <p class="registro-nota">Al tocar una plataforma se abrirá WhatsApp con tus datos y el producto elegido.</p>
+      </form>
+    </div>
+  </div>
+
   <!-- BOTONES FLOTANTES -->
-  <a href="https://wa.me/529841157507" target="_blank" class="float-btn float-whatsapp" aria-label="WhatsApp">
+  <a href="https://wa.me/525654252314" target="_blank" rel="noopener" class="float-btn float-whatsapp" id="btnWhatsappFlotante" aria-label="WhatsApp">
     <i class="fab fa-whatsapp"></i>
-  </a><a href="https://t.me/+529841157507?text=Hola%2C%20quiero%20comprar%20productos%20digitales" target="_blank" class="float-btn float-telegram" aria-label="Telegram">
-  <i class="fab fa-telegram-plane"></i>
-</a>
-  <
+  </a><div style="background:linear-gradient(135deg,rgba(0,234,255,0.05),rgba(37,99,235,0.05));border-radius:16px;padding:16px 24px;text-align:center;margin:20px 0;border:1px solid rgba(0,234,255,0.06);">
+  <i class="fas fa-bolt" style="color:var(--cielo);"></i>
+  <span style="color:var(--texto-primario);font-weight:600;">Entrega inmediata 24/7</span>
+  <span style="color:var(--texto-secundario);font-size:0.85rem;"> · Recibe tus datos en menos de 5 minutos</span>
+</div>
+
   <!-- FOOTER -->
   <footer>
     <div class="footer-badge"><i class="fas fa-bolt"></i> Tecnología Digital Premium</div>
@@ -740,13 +787,175 @@
       <a href="#"><i class="fab fa-instagram"></i></a>
     </div>
     <p><a href="mailto:alartelsistemasproyecta@gmail.com" style="color:var(--cielo);text-decoration:none;"><i class="fas fa-envelope"></i> alartelsistemasproyecta@gmail.com</a></p>
-    <p style="margin-top:8px;">© 2026 Vortex Hub Pro · Todos los derechos reservados</p>
+    <p style="margin-top:8px;">© 2026 PLAYSTREAM · Todos los derechos reservados</p>
   </footer>
 
+
+  <script>
+    // WhatsApp oficial de PLAYSTREAM MX.
+    const PLAYSTREAM_WHATSAPP = '525654252314';
+    // Pega aquí después la URL de Google Sheets (Apps Script) o Supabase.
+    // Mientras esté vacía, el registro solo se guarda en este navegador (localStorage).
+    const REGISTRO_ENDPOINT = '';
+    const REGISTRO_KEY = 'playstream_registro_v1';
+
+    const overlay = document.getElementById('registroOverlay');
+    const form = document.getElementById('registroForm');
+    const inputNombre = document.getElementById('registroNombre');
+    const inputWhatsapp = document.getElementById('registroWhatsapp');
+    const inputCorreo = document.getElementById('registroCorreo');
+    const errorBox = document.getElementById('registroError');
+    const submitBtn = document.getElementById('registroBtn');
+
+    function obtenerRegistro() {
+      try {
+        const registro = JSON.parse(localStorage.getItem(REGISTRO_KEY) || 'null');
+        if (registro && registro.nombre && registro.whatsapp && registro.correo) return registro;
+      } catch (e) { /* localStorage no disponible o dato dañado */ }
+      return null;
+    }
+
+    function mostrarError(mensaje) {
+      errorBox.textContent = mensaje;
+      errorBox.classList.add('visible');
+    }
+
+    function abrirRegistro() {
+      const registro = obtenerRegistro();
+      if (registro) {
+        inputNombre.value = registro.nombre;
+        inputWhatsapp.value = registro.whatsapp;
+        inputCorreo.value = registro.correo;
+      }
+      errorBox.classList.remove('visible');
+      overlay.classList.add('visible');
+      document.body.classList.add('catalogo-bloqueado');
+      setTimeout(() => inputNombre.focus(), 50);
+    }
+
+    function desbloquearCatalogo() {
+      overlay.classList.remove('visible');
+      document.body.classList.remove('catalogo-bloqueado');
+    }
+
+    async function enviarRegistroRemoto(registro) {
+      if (!REGISTRO_ENDPOINT) return { remoto: false, motivo: 'sin-endpoint' };
+      const respuesta = await fetch(REGISTRO_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(registro)
+      });
+      if (!respuesta.ok) throw new Error('El servidor respondió ' + respuesta.status);
+      return { remoto: true };
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorBox.classList.remove('visible');
+
+      const nombre = inputNombre.value.trim().replace(/\s+/g, ' ');
+      const whatsapp = inputWhatsapp.value.trim();
+      const correo = inputCorreo.value.trim().toLowerCase();
+      const digitos = whatsapp.replace(/\D/g, '');
+
+      if (nombre.split(' ').filter(Boolean).length < 2) {
+        mostrarError('Escribe tu nombre y apellidos.');
+        inputNombre.focus();
+        return;
+      }
+      if (digitos.length < 10 || digitos.length > 15) {
+        mostrarError('Escribe un número de WhatsApp válido, con lada.');
+        inputWhatsapp.focus();
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) {
+        mostrarError('Escribe un correo electrónico válido.');
+        inputCorreo.focus();
+        return;
+      }
+
+      const registro = {
+        nombre,
+        whatsapp,
+        correo,
+        fechaRegistro: new Date().toISOString(),
+        origen: 'vortexhubpro.com / PLAYSTREAM'
+      };
+
+      try {
+        localStorage.setItem(REGISTRO_KEY, JSON.stringify(registro));
+      } catch (e) {
+        mostrarError('No se pudo guardar tu registro en este navegador. Revisa que no estés en modo incógnito e inténtalo otra vez.');
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Guardando…';
+      try {
+        await enviarRegistroRemoto(registro);
+        desbloquearCatalogo();
+      } catch (e) {
+        // El registro local ya quedó; no se finge guardado remoto si el endpoint falla.
+        desbloquearCatalogo();
+        console.warn('Registro guardado localmente; no se confirmó guardado remoto.', e);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Registrarme y ver el catálogo';
+      }
+    });
+
+    function textoTarjeta(tarjeta) {
+      const titulo = tarjeta.dataset.producto || (tarjeta.querySelector('h3')?.innerText || 'Producto PLAYSTREAM');
+      const precio = tarjeta.dataset.precio || (tarjeta.querySelector('.precio')?.innerText || 'Consultar');
+      return {
+        producto: titulo.replace(/<br\s*\/?>/gi, ' · ').replace(/\s*\n\s*/g, ' · ').trim(),
+        precio: precio.trim()
+      };
+    }
+
+    function abrirWhatsapp(producto, precio) {
+      const registro = obtenerRegistro();
+      if (!registro) {
+        abrirRegistro();
+        return;
+      }
+      const mensaje = [
+        'Hola, PLAYSTREAM. Quiero comprar esta plataforma:',
+        '',
+        'Plataforma: ' + producto,
+        'Precio: ' + precio + (precio.startsWith('$') ? ' MXN' : ''),
+        '',
+        'Mis datos de registro:',
+        'Nombre: ' + registro.nombre,
+        'WhatsApp: ' + registro.whatsapp,
+        'Correo: ' + registro.correo
+      ].join('\n');
+      window.open('https://wa.me/' + PLAYSTREAM_WHATSAPP + '?text=' + encodeURIComponent(mensaje), '_blank', 'noopener');
+    }
+
+    document.querySelectorAll('a.card').forEach((tarjeta) => {
+      tarjeta.addEventListener('click', (event) => {
+        event.preventDefault();
+        const { producto, precio } = textoTarjeta(tarjeta);
+        abrirWhatsapp(producto, precio);
+      });
+    });
+
+    document.getElementById('btnWhatsappFlotante')?.addEventListener('click', (event) => {
+      event.preventDefault();
+      abrirWhatsapp('Información general', 'Consultar');
+    });
+
+    document.getElementById('btnMisDatos')?.addEventListener('click', abrirRegistro);
+    document.getElementById('registroCancelar')?.addEventListener('click', () => {
+      if (obtenerRegistro()) desbloquearCatalogo();
+      else mostrarError('Primero completa tu registro para ver el catálogo.');
+    });
+
+    if (obtenerRegistro()) {
+      desbloquearCatalogo();
+    } else {
+      abrirRegistro();
+    }
+  </script>
 </body>
 </html>
-<div style="background:linear-gradient(135deg,rgba(0,234,255,0.05),rgba(37,99,235,0.05));border-radius:16px;padding:16px 24px;text-align:center;margin:20px 0;border:1px solid rgba(0,234,255,0.06);">
-  <i class="fas fa-bolt" style="color:var(--cielo);"></i>
-  <span style="color:var(--texto-primario);font-weight:600;">Entrega inmediata 24/7</span>
-  <span style="color:var(--texto-secundario);font-size:0.85rem;"> · Recibe tus datos en menos de 5 minutos</span>
-</div>
